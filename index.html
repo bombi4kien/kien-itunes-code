@@ -245,19 +245,20 @@
             />
           </div>
           <div>
+            <div>
             <div class="flex items-center gap-2">
               <h3 class="text-sm font-bold text-gray-900 tracking-tight">DDCDCLE</h3>
-              <span id="songStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                Mở lúc 21h30
+              <span id="songStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                Đã hết mã
               </span>
             </div>
             <p class="text-[11px] text-gray-600 mt-0.5 font-medium">Nghệ sĩ: KIEN • iTunes Store</p>
           </div>
         </div>
 
-        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-900 shadow-sm flex-shrink-0">
-          <span id="songBtnText">Xem mã</span>
-          <span class="text-gray-500 text-sm font-bold">&rsaquo;</span>
+        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 bg-gray-200 text-xs font-bold text-gray-500 shadow-sm flex-shrink-0">
+          <span id="songBtnText">Hết mã</span>
+          <span class="text-gray-400 text-sm font-bold">&rsaquo;</span>
         </button>
       </div>
 
@@ -314,24 +315,20 @@
         ⏰ Hệ thống mở phát mã vào 21h30 ngày 15/10!
       </div>
 
-      <!-- Ô nhập tên -->
-      <div class="space-y-1 text-left">
-        <label for="userName" class="text-xs font-bold text-gray-700">Người nhận mã / Tên Fandom</label>
-        <input
-          type="text"
-          id="userName"
-          placeholder="Nhập tên bạn hoặc tên Fandom"
-          class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black transition shadow-sm"
-        />
+      <!-- Thông báo hết mã -->
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center space-y-1">
+        <p class="text-xs font-bold text-rose-700">TOÀN BỘ MÃ ĐÃ ĐƯỢC PHÁT HẾT!</p>
+        <p class="text-[11px] text-gray-600 leading-relaxed">
+          Cảm ơn tất cả các bạn đã tham gia quy đổi mã ủng hộ KIEN.
+        </p>
       </div>
 
-      <!-- Nút lấy mã -->
+      <!-- Nút trạng thái đã khóa -->
       <button
-        id="btnClaim"
-        onclick="xacNhanLayMa()"
-        class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 rounded-xl transition duration-150 text-xs shadow-md disabled:bg-gray-400 disabled:cursor-not-allowed"
+        disabled
+        class="w-full bg-gray-400 text-white font-bold py-3 rounded-xl text-xs cursor-not-allowed shadow-none"
       >
-        <span id="btnText">Lấy mã iTunes</span>
+        Đã phát hết mã
       </button>
 
       <p id="errorMsg" class="text-red-500 text-[11px] text-center hidden font-bold"></p>
