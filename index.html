@@ -9,62 +9,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
   <style>
-    /* Nền màu xám bạc kim loại (Metallic Silver) */
+    /* Nền màu xanh pastel trời mát mắt, nhẹ nhàng */
     body {
-      background-color: #9fa8b3;
+      background-color: #dbeafe;
       background-image: 
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.35) 0%, transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
-        linear-gradient(180deg, #bcc5ce 0%, #9fa8b3 50%, #87929e 100%);
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.65) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(224, 242, 254, 0.8) 0%, transparent 50%),
+        linear-gradient(180deg, #eff6ff 0%, #dbeafe 45%, #bae6fd 100%);
       background-attachment: fixed;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: #0f172a;
     }
 
-    /* Hiệu ứng CHỮ ĐEN PHÁT SÁNG HÀO QUANG TRẮNG nhấp nháy cho tiêu đề chính */
-    .title-black-white-glow {
+    /* Hiệu ứng CHỮ XANH ĐẬM PHÁT SÁNG TRẮNG nhẹ nhàng cho tiêu đề chính */
+    .title-sky-glow {
       font-family: 'Montserrat', sans-serif;
-      color: #050505;
-      animation: whiteGlowPulse 2.5s infinite ease-in-out;
+      color: #0c4a6e;
+      animation: skyGlowPulse 2.8s infinite ease-in-out;
     }
 
-    @keyframes whiteGlowPulse {
+    @keyframes skyGlowPulse {
       0%, 100% {
         text-shadow: 
           0 0 2px #ffffff,
-          0 0 6px #ffffff,
-          0 0 12px rgba(255, 255, 255, 0.85),
-          0 0 18px rgba(255, 255, 255, 0.6);
+          0 0 8px rgba(255, 255, 255, 0.9),
+          0 0 14px rgba(186, 230, 253, 0.8);
       }
       50% {
         text-shadow: 
-          0 0 3px #ffffff,
-          0 0 10px #ffffff,
-          0 0 20px rgba(255, 255, 255, 1),
-          0 0 28px rgba(255, 255, 255, 0.9),
-          0 0 36px rgba(255, 255, 255, 0.7);
+          0 0 4px #ffffff,
+          0 0 12px #ffffff,
+          0 0 22px rgba(125, 211, 252, 0.95);
       }
     }
 
-    /* Chữ đen phát sáng trắng tĩnh cho các mục 1, 2 */
+    /* Chữ tiêu đề mục 1, 2 */
     .glow-title {
-      color: #000000;
+      color: #0c4a6e;
       text-shadow: 
         0 0 2px #ffffff,
-        0 0 6px rgba(255, 255, 255, 0.95),
-        0 0 14px rgba(255, 255, 255, 0.8),
-        0 0 22px rgba(255, 255, 255, 0.6);
+        0 0 8px rgba(255, 255, 255, 0.95),
+        0 0 14px rgba(186, 230, 253, 0.7);
     }
 
-    /* Khung card màu xám bạc sang trọng có bóng kim loại */
-    .silver-card {
-      background: rgba(226, 232, 240, 0.88);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+    /* Khung card kính mờ phớt xanh pastel */
+    .sky-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 
-        0 8px 24px -4px rgba(51, 65, 85, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        0 10px 28px -6px rgba(14, 116, 144, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
 
     /* Hiệu ứng nhấp nhô nhẹ của hạt dẻ */
@@ -87,51 +83,50 @@
   <div class="max-w-md w-full space-y-4 my-4">
 
     <!-- KHỐI HEADER TRÊN ẢNH: BADGE TRẠNG THÁI -->
-    <div class="silver-card rounded-3xl p-4 sm:p-5 space-y-4">
+    <div class="sky-card rounded-3xl p-4 sm:p-5 space-y-4">
       
-      <!-- Thanh Badge: Icon hạt dẻ + Tiêu đề phát sáng trắng + Top 1 Chart -->
-      <div class="flex items-center justify-between gap-2 border-b border-gray-300/70 pb-3">
+      <!-- Thanh Badge: Icon hạt dẻ + Tiêu đề + Top 1 Chart -->
+      <div class="flex items-center justify-between gap-2 border-b border-sky-200/80 pb-3">
         <div class="flex items-center gap-2">
-          <!-- Icon hạt dẻ trước tiêu đề -->
           <img 
             src="hatde.png" 
             alt="Hạt dẻ" 
             class="w-5 h-5 sm:w-6 sm:h-6 object-contain acorn-bounce flex-shrink-0"
             onerror="this.onerror=null; this.src='hatde.png.PNG';"
           />
-          <span class="text-xs sm:text-sm font-black tracking-wide uppercase title-black-white-glow">
+          <span class="text-xs sm:text-sm font-black tracking-wide uppercase title-sky-glow">
             CHIẾN DỊCH MASS REDEEM ITUNES KIEN
           </span>
         </div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-300 bg-white/90 shadow-sm text-[11px] sm:text-xs font-bold text-gray-900 flex-shrink-0">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50/90 shadow-sm text-[11px] sm:text-xs font-bold text-sky-900 flex-shrink-0">
           <span>🎵</span>
           <span>Top 1</span>
         </div>
       </div>
 
-      <!-- ẢNH BÌA: ddcdcle.JPG -->
-      <div class="overflow-hidden rounded-2xl border border-gray-300 shadow-sm bg-gray-200">
+      <!-- ẢNH BÌA MỚI: bblty.jpg -->
+      <div class="overflow-hidden rounded-2xl border border-sky-200/80 shadow-sm bg-sky-100">
         <img 
-          src="ddcdcle.JPG" 
+          src="bblty.jpg" 
           alt="CHIẾN DỊCH MASS REDEEM ITUNES KIEN" 
           class="w-full h-auto object-cover block"
-          onerror="this.onerror=null; this.src='ddcdcle.jpg';"
+          onerror="this.onerror=null; this.src='bblty.JPG';"
         />
       </div>
 
       <!-- Lời dẫn dưới ảnh bìa -->
-      <p class="text-xs sm:text-[13px] leading-relaxed text-gray-800 px-1 font-medium">
-        Sử dụng mã iTunes khi không có điều kiện mua nhạc. Khuyến khích mua nhạc trước, sau đó gửi mã cho bạn bè, người thân để đẩy mass buy cho <b>KIEN</b>, giúp đưa các bài hát lên top #1 iTunes Việt Nam.
+      <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700 px-1 font-medium">
+        Sử dụng mã iTunes khi không có điều kiện mua nhạc. Khuyến khích mua nhạc trước, sau đó gửi mã cho bạn bè, người thân để đẩy mass buy cho <b class="text-sky-950">KIEN</b>, giúp đưa các bài hát lên top #1 iTunes Việt Nam.
       </p>
 
     </div>
 
     <!-- KHỐI 1: HƯỚNG DẪN CHUNG -->
-    <div class="silver-card rounded-3xl p-5 space-y-4">
+    <div class="sky-card rounded-3xl p-5 space-y-4">
       
-      <!-- Tiêu đề 1: Chữ đen phát sáng viền trắng -->
+      <!-- Tiêu đề 1 -->
       <div class="flex items-center gap-2.5">
-        <span class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center font-bold text-xs shadow-md">
+        <span class="w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
           1
         </span>
         <h2 class="text-base font-black tracking-wide uppercase glow-title">
@@ -139,12 +134,12 @@
         </h2>
       </div>
 
-      <div class="flex items-start gap-2.5 text-xs text-gray-800 leading-relaxed px-1 font-medium">
+      <div class="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed px-1 font-medium">
         <span class="text-sm mt-[-1px]">🕒</span>
         <p>Quy đổi mã trong khung giờ hướng dẫn để tối ưu việc đưa bài hát vào Top.</p>
       </div>
 
-      <div class="p-3.5 rounded-2xl bg-rose-100/80 border border-rose-300 text-rose-800 text-xs leading-relaxed flex items-start gap-2.5 shadow-sm">
+      <div class="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-800 text-xs leading-relaxed flex items-start gap-2.5 shadow-sm">
         <span class="text-sm font-bold text-rose-600 mt-[-1px]">⚠️</span>
         <p>
           <b>Mỗi tài khoản ID Apple chỉ sử dụng duy nhất 1 code.</b> KHÔNG bấm nhiều lần khiến hệ thống ghi nhận đã sử dụng mã, gây lãng phí mã mà không được sử dụng.
@@ -152,24 +147,24 @@
       </div>
 
       <!-- MỤC CÁCH DÙNG & HÌNH ẢNH MINH HỌA -->
-      <div class="pt-2 border-t border-gray-300/70 space-y-3">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-gray-900 uppercase">
+      <div class="pt-2 border-t border-sky-200/80 space-y-3">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-sky-950 uppercase">
           <span>💡</span>
           <span>CÁCH DÙNG:</span>
         </div>
-        <ul class="text-xs text-gray-800 space-y-2 leading-relaxed pl-1 font-medium">
+        <ul class="text-xs text-slate-700 space-y-2 leading-relaxed pl-1 font-medium">
           <li class="flex items-start gap-2">
-            <span class="text-gray-500">•</span>
+            <span class="text-sky-500 font-bold">•</span>
             <span>Bấm vào từng bài hát để lấy mã iTunes miễn phí.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-gray-500">•</span>
+            <span class="text-sky-500 font-bold">•</span>
             <span>Vào app <b>iTunes Store</b>, kéo xuống cuối trang, bấm <b>"Quy đổi"</b> - <b>"Nhập mã thủ công"</b> - Dán mã và bấm <b>Quy đổi</b> là hoàn thành.</span>
           </li>
         </ul>
 
         <!-- ẢNH HƯỚNG DẪN: hdan.jpg -->
-        <div class="rounded-2xl border border-gray-300/90 shadow-md mt-2 bg-white p-1">
+        <div class="rounded-2xl border border-sky-200 shadow-sm mt-2 bg-white p-1">
           <img 
             src="hdan.jpg" 
             alt="Hướng dẫn đổi mã iTunes" 
@@ -181,62 +176,72 @@
 
     </div>
 
-    <!-- KHỐI 2: CÁC BÀI HÁT & ĐỒNG HỒ ĐẾM NGƯỢC -->
+    <!-- KHỐI 2: CÁC BÀI HÁT & THÔNG BÁO THỜI GIAN -->
     <div class="space-y-3">
       
-      <!-- Tiêu đề 2: Chữ đen phát sáng viền trắng -->
+      <!-- Tiêu đề 2 -->
       <div class="flex items-center justify-between px-2">
         <div class="flex items-center gap-2.5">
-          <span class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center font-bold text-xs shadow-md">
+          <span class="w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
             2
           </span>
           <h2 class="text-base font-black tracking-wide uppercase glow-title">
             CÁC BÀI HÁT
           </h2>
         </div>
-        <span class="text-[11px] text-gray-700 font-semibold">Bấm bài hát để mở</span>
+        <span class="text-[11px] text-sky-800 font-semibold">Bấm bài hát để mở</span>
       </div>
 
-      <!-- KHỐI THÔNG BÁO VÀ ĐỒNG HỒ ĐẾM NGƯỢC HẸN GIỜ 21H30 NGÀY 15/10 -->
-      <div id="countdownSection" class="silver-card rounded-2xl p-4 text-center space-y-2">
-        <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-gray-900">
+      <!-- KHỐI THÔNG BÁO THỜI GIAN PHÁT MÃ: UPDATING -->
+      <div class="sky-card rounded-2xl p-4 text-center space-y-2">
+        <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-sky-950">
           <span>⏳</span>
-          <span>Hệ thống sẽ mở phát Code vào 21h30 ngày 15/10</span>
+          <span>Thời gian mở phát Code: <span class="text-sky-600 uppercase tracking-wider">Updating...</span></span>
         </div>
-        
-        <!-- Đồng hồ Ngày - Giờ - Phút - Giây -->
-        <div id="timerBoxes" class="grid grid-cols-4 gap-2 font-mono text-center pt-1">
-          <div class="bg-white/90 border border-gray-300 rounded-xl p-2 shadow-sm">
-            <span id="days" class="text-base font-black text-gray-900 block">00</span>
-            <span class="text-[9px] font-bold text-gray-500 block">NGÀY</span>
-          </div>
-          <div class="bg-white/90 border border-gray-300 rounded-xl p-2 shadow-sm">
-            <span id="hours" class="text-base font-black text-gray-900 block">00</span>
-            <span class="text-[9px] font-bold text-gray-500 block">GIỜ</span>
-          </div>
-          <div class="bg-white/90 border border-gray-300 rounded-xl p-2 shadow-sm">
-            <span id="minutes" class="text-base font-black text-gray-900 block">00</span>
-            <span class="text-[9px] font-bold text-gray-500 block">PHÚT</span>
-          </div>
-          <div class="bg-white/90 border border-gray-300 rounded-xl p-2 shadow-sm">
-            <span id="seconds" class="text-base font-black text-rose-600 block">00</span>
-            <span class="text-[9px] font-bold text-gray-500 block">GIÂY</span>
-          </div>
-        </div>
-
-        <!-- Thông báo khi hệ thống đã mở -->
-        <div id="openedAlert" class="hidden p-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold">
-          🎉 Hệ thống đã mở phát code! Bấm vào bài hát để nhận ngay.
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-100/80 border border-sky-200 text-sky-800 text-[11px] font-semibold">
+          <span>☁️</span>
+          <span>Lịch phát mã chính thức sẽ được cập nhật sớm nhất!</span>
         </div>
       </div>
 
-      <!-- Thẻ bài hát DDCDCLE -->
+      <!-- BÀI HÁT 1 (MỚI): BABY LÀ TÌNH YÊU -->
       <div 
-        onclick="openModal()" 
-        class="silver-card rounded-2xl p-3.5 hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99]"
+        onclick="openModal('bblty')" 
+        class="sky-card rounded-2xl p-3.5 hover:shadow-lg hover:border-sky-300 transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99]"
       >
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-xl overflow-hidden border border-gray-300/80 shadow-md flex-shrink-0 bg-gray-200">
+          <div class="w-12 h-12 rounded-xl overflow-hidden border border-sky-200 shadow-sm flex-shrink-0 bg-sky-50">
+            <img 
+              src="chibibblty.png" 
+              alt="Baby là tình yêu" 
+              class="w-full h-full object-cover block"
+              onerror="this.onerror=null; this.src='chibibblty.PNG';"
+            />
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-sky-950 tracking-tight">Baby là tình yêu</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700 border border-sky-300">
+                Updating
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5 font-medium">Nghệ sĩ: KIEN • iTunes Store</p>
+          </div>
+        </div>
+
+        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-100/80 text-xs font-bold text-sky-700 shadow-sm flex-shrink-0">
+          <span>Chờ mở</span>
+          <span class="text-sky-500 text-sm font-bold">&rsaquo;</span>
+        </button>
+      </div>
+
+      <!-- BÀI HÁT 2 (CŨ): DDCDCLE (ĐÃ HẾT MÃ) -->
+      <div 
+        onclick="openModal('ddcdcle')" 
+        class="sky-card rounded-2xl p-3.5 opacity-85 hover:opacity-100 transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99]"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl overflow-hidden border border-slate-200 shadow-sm flex-shrink-0 bg-slate-100">
             <img 
               src="ddcdcle.jpg" 
               alt="DDCDCLE" 
@@ -245,41 +250,40 @@
             />
           </div>
           <div>
-            <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-sm font-bold text-gray-900 tracking-tight">DDCDCLE</h3>
-              <span id="songStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+              <h3 class="text-sm font-bold text-slate-800 tracking-tight">DDCDCLE</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
                 Đã hết mã
               </span>
             </div>
-            <p class="text-[11px] text-gray-600 mt-0.5 font-medium">Nghệ sĩ: KIEN • iTunes Store</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 font-medium">Nghệ sĩ: KIEN • iTunes Store</p>
           </div>
         </div>
 
-        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 bg-gray-200 text-xs font-bold text-gray-500 shadow-sm flex-shrink-0">
-          <span id="songBtnText">Hết mã</span>
-          <span class="text-gray-400 text-sm font-bold">&rsaquo;</span>
+        <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-100 text-xs font-bold text-slate-500 shadow-sm flex-shrink-0">
+          <span>Hết mã</span>
+          <span class="text-slate-400 text-sm font-bold">&rsaquo;</span>
         </button>
       </div>
 
     </div>
 
     <!-- KHỐI 3: DANH SÁCH NGƯỜI ĐÃ NHẬN CODE CỦA CHIẾN DỊCH -->
-    <div class="silver-card rounded-3xl p-5 space-y-3">
-      <div class="flex items-center gap-2 border-b border-gray-300/70 pb-2.5">
+    <div class="sky-card rounded-3xl p-5 space-y-3">
+      <div class="flex items-center gap-2 border-b border-sky-200/80 pb-2.5">
         <img 
           src="hatde.png" 
           alt="acorn" 
           class="w-5 h-5 object-contain"
           onerror="this.onerror=null; this.src='hatde.png.PNG';"
         />
-        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-sky-950">
           Fandom Đồng Hành Cùng KIEN
         </h3>
       </div>
 
-      <div id="receiverList" class="max-h-56 overflow-y-auto space-y-2 pr-1 text-xs text-gray-800">
-        <div class="text-center py-4 text-gray-500 italic text-[11px] font-medium">
+      <div id="receiverList" class="max-h-56 overflow-y-auto space-y-2 pr-1 text-xs text-slate-800">
+        <div class="text-center py-4 text-sky-700/70 italic text-[11px] font-medium">
           Đang cập nhật danh sách...
         </div>
       </div>
@@ -287,75 +291,82 @@
 
   </div>
 
-  <!-- ================= POPUP MODAL NHẬN MÃ CHO DDCDCLE ================= -->
-  <div id="codeModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-100 rounded-3xl max-w-sm w-full p-5 border border-white shadow-2xl space-y-4 relative animate-in fade-in zoom-in duration-150">
+  <!-- ================= POPUP MODAL 1: BABY LÀ TÌNH YÊU ================= -->
+  <div id="modalBblty" class="fixed inset-0 bg-sky-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-gradient-to-b from-white to-sky-50 rounded-3xl max-w-sm w-full p-5 border border-sky-200 shadow-2xl space-y-4 relative animate-in fade-in zoom-in duration-150">
       
       <!-- Nút đóng (X) -->
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-lg w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-200 transition">
+      <button onclick="closeModal('bblty')" class="absolute top-4 right-4 text-slate-400 hover:text-sky-800 text-lg w-8 h-8 rounded-full flex items-center justify-center hover:bg-sky-100 transition">
         ✕
       </button>
 
-      <!-- Tiêu đề Popup (Thay icon hạt dẻ) -->
+      <!-- Tiêu đề Popup -->
       <div class="text-center pr-6">
-        <div class="flex items-center justify-center gap-2 text-base font-black text-gray-900">
+        <div class="flex items-center justify-center gap-2 text-base font-black text-sky-950">
           <img 
             src="hatde.png" 
             alt="Hạt dẻ" 
             class="w-5 h-5 object-contain flex-shrink-0"
             onerror="this.onerror=null; this.src='hatde.png.PNG';"
           />
-          <span>Dự án: DDCDCLE</span>
+          <span>Dự án: Baby là tình yêu</span>
         </div>
-        <p class="text-[11px] text-gray-600 mt-0.5 font-medium">Nhận mã iTunes quy đổi bài hát</p>
+        <p class="text-[11px] text-sky-700 mt-0.5 font-medium">Nhận mã iTunes quy đổi bài hát</p>
       </div>
 
-      <!-- Thông báo đếm ngược trong popup nếu chưa tới giờ -->
-      <div id="modalLockNotice" class="p-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold text-center hidden">
-        ⏰ Hệ thống mở phát mã vào 21h30 ngày 15/10!
+      <!-- Thông báo trạng thái Updating -->
+      <div id="modalLockNotice" class="p-2.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-900 text-xs font-semibold text-center">
+        ⏳ Thời gian phát mã: Updating... Hệ thống sẽ mở sớm!
       </div>
 
-      <!-- Thông báo hết mã -->
-      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center space-y-1">
-        <p class="text-xs font-bold text-rose-700">TOÀN BỘ MÃ ĐÃ ĐƯỢC PHÁT HẾT!</p>
-        <p class="text-[11px] text-gray-600 leading-relaxed">
-          Cảm ơn tất cả các bạn đã tham gia quy đổi mã ủng hộ KIEN.
-        </p>
+      <!-- Ô nhập tên người nhận -->
+      <div class="space-y-1.5">
+        <label for="userName" class="block text-xs font-bold text-sky-950">
+          Tên bạn / Tên Fandom <span class="text-rose-500">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="userName" 
+          placeholder="Nhập tên của bạn để nhận mã..." 
+          class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent"
+        />
       </div>
 
-      <!-- Nút trạng thái đã khóa -->
+      <!-- Nút lấy mã -->
       <button
+        id="btnClaim"
+        onclick="xacNhanLayMa()"
         disabled
-        class="w-full bg-gray-400 text-white font-bold py-3 rounded-xl text-xs cursor-not-allowed shadow-none"
+        class="w-full bg-sky-300 text-white font-bold py-3 rounded-xl text-xs cursor-not-allowed transition shadow-sm"
       >
-        Đã phát hết mã
+        <span id="btnText">Chờ cập nhật giờ mở</span>
       </button>
 
-      <p id="errorMsg" class="text-red-500 text-[11px] text-center hidden font-bold"></p>
+      <p id="errorMsg" class="text-rose-600 text-[11px] text-center hidden font-bold"></p>
 
-      <!-- KHỐI THÔNG BÁO CẢM ƠN (KÈM ICON HẠT DẺ) -->
-      <div id="thankYouBox" class="hidden p-3.5 rounded-2xl bg-amber-100/90 border border-amber-300 flex items-start gap-3 shadow-sm">
+      <!-- KHỐI THÔNG BÁO CẢM ƠN -->
+      <div id="thankYouBox" class="hidden p-3.5 rounded-2xl bg-sky-100/90 border border-sky-300 flex items-start gap-3 shadow-sm">
         <img 
           src="hatde.png" 
           alt="Acorn" 
           class="w-6 h-6 object-contain flex-shrink-0 mt-0.5"
           onerror="this.onerror=null; this.src='hatde.png.PNG';"
         />
-        <div class="text-xs text-amber-950 leading-relaxed text-left">
-          <p class="font-bold text-amber-900" id="thankYouName">Cảm ơn bạn đã lấy mã!</p>
-          <p class="text-[11px] text-amber-800 mt-0.5 font-medium">Hãy cùng tận hưởng DDCDCLE nhé! 🌰✨</p>
+        <div class="text-xs text-sky-950 leading-relaxed text-left">
+          <p class="font-bold text-sky-900" id="thankYouName">Cảm ơn bạn đã lấy mã!</p>
+          <p class="text-[11px] text-sky-800 mt-0.5 font-medium">Hãy cùng tận hưởng Baby là tình yêu nhé! 🩵✨</p>
         </div>
       </div>
 
       <!-- KHUNG HIỂN THỊ CODE CỦA BẠN -->
-      <div class="bg-gray-200/90 rounded-2xl p-4 border border-gray-300 space-y-2.5">
+      <div class="bg-sky-100/70 rounded-2xl p-4 border border-sky-200 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold tracking-wider text-gray-700">CODE CỦA BẠN</span>
-          <span id="claimCountBadge" class="text-[10px] text-gray-600 font-semibold">Chưa lấy mã</span>
+          <span class="text-[11px] font-bold tracking-wider text-sky-900">CODE CỦA BẠN</span>
+          <span id="claimCountBadge" class="text-[10px] text-sky-700 font-semibold">Chưa lấy mã</span>
         </div>
 
-        <div class="bg-white border border-gray-300 rounded-xl py-3 px-3 text-center shadow-inner">
-          <div id="codeDisplay" class="font-mono font-black text-sm tracking-wider text-gray-900 select-all break-all">
+        <div class="bg-white border border-sky-200 rounded-xl py-3 px-3 text-center shadow-inner">
+          <div id="codeDisplay" class="font-mono font-black text-sm tracking-wider text-sky-950 select-all break-all">
             ------ ------ ------
           </div>
         </div>
@@ -363,10 +374,10 @@
         <!-- Nút Copy Code -->
         <button
           id="btnCopy"
-          onclick="copyCode()"
-          class="w-full bg-white hover:bg-gray-50 border border-gray-300 font-bold py-2.5 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 text-xs text-gray-900 shadow-sm"
+          onclick="copyCode('codeDisplay', 'copyText')"
+          class="w-full bg-white hover:bg-sky-50 border border-sky-200 font-bold py-2.5 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 text-xs text-sky-900 shadow-sm"
         >
-          <svg class="w-3.5 h-3.5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span id="copyText">Copy Code</span>
@@ -376,23 +387,79 @@
     </div>
   </div>
 
+  <!-- ================= POPUP MODAL 2: DDCDCLE (ĐÃ HẾT MÃ) ================= -->
+  <div id="modalDdcdcle" class="fixed inset-0 bg-sky-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-gradient-to-b from-white to-sky-50 rounded-3xl max-w-sm w-full p-5 border border-sky-200 shadow-2xl space-y-4 relative animate-in fade-in zoom-in duration-150">
+      
+      <button onclick="closeModal('ddcdcle')" class="absolute top-4 right-4 text-slate-400 hover:text-sky-800 text-lg w-8 h-8 rounded-full flex items-center justify-center hover:bg-sky-100 transition">
+        ✕
+      </button>
+
+      <div class="text-center pr-6">
+        <div class="flex items-center justify-center gap-2 text-base font-black text-sky-950">
+          <img 
+            src="hatde.png" 
+            alt="Hạt dẻ" 
+            class="w-5 h-5 object-contain flex-shrink-0"
+            onerror="this.onerror=null; this.src='hatde.png.PNG';"
+          />
+          <span>Dự án: DDCDCLE</span>
+        </div>
+        <p class="text-[11px] text-slate-600 mt-0.5 font-medium">Chiến dịch đã kết thúc</p>
+      </div>
+
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center space-y-1">
+        <p class="text-xs font-bold text-rose-700">TOÀN BỘ MÃ ĐÃ ĐƯỢC PHÁT HẾT!</p>
+        <p class="text-[11px] text-slate-600 leading-relaxed">
+          Cảm ơn tất cả các bạn đã tham gia quy đổi mã ủng hộ KIEN.
+        </p>
+      </div>
+
+      <button
+        disabled
+        class="w-full bg-slate-300 text-white font-bold py-3 rounded-xl text-xs cursor-not-allowed"
+      >
+        Đã phát hết mã
+      </button>
+
+      <!-- Hiển thị lại mã cũ nếu người dùng từng lấy đợt DDCDCLE -->
+      <div class="bg-sky-100/60 rounded-2xl p-4 border border-sky-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold tracking-wider text-slate-700">CODE DDCDCLE CỦA BẠN</span>
+        </div>
+        <div class="bg-white border border-sky-200 rounded-xl py-3 px-3 text-center shadow-inner">
+          <div id="oldCodeDisplay" class="font-mono font-black text-sm tracking-wider text-slate-800 select-all break-all">
+            ------ ------ ------
+          </div>
+        </div>
+        <button
+          onclick="copyCode('oldCodeDisplay', 'oldCopyText')"
+          class="w-full bg-white hover:bg-sky-50 border border-sky-200 font-bold py-2.5 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 text-xs text-slate-800 shadow-sm"
+        >
+          <span id="oldCopyText">Copy Code</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ================= POPUP HỎI XÁC NHẬN LẤY THÊM MÃ ================= -->
-  <div id="confirmModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl max-w-xs w-full p-5 border border-gray-300 shadow-2xl text-center space-y-3.5 animate-in fade-in zoom-in duration-150">
+  <div id="confirmModal" class="fixed inset-0 bg-sky-950/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 border border-sky-200 shadow-2xl text-center space-y-3.5 animate-in fade-in zoom-in duration-150">
       <div class="text-2xl">⚠️</div>
-      <p class="text-xs text-gray-800 leading-relaxed font-semibold">
+      <p class="text-xs text-slate-800 leading-relaxed font-semibold">
         Bạn đã lấy mã trước đó, bạn có chắc chắn lấy thêm mã không?
       </p>
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button 
           onclick="dongYLayThem()" 
-          class="bg-black hover:bg-gray-800 text-white text-xs font-bold py-2.5 rounded-xl transition"
+          class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl transition"
         >
           Có
         </button>
         <button 
           onclick="dongXacNhan()" 
-          class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2.5 rounded-xl transition border border-gray-300"
+          class="bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold py-2.5 rounded-xl transition border border-sky-200"
         >
           Không
         </button>
@@ -401,15 +468,19 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbx1szEqP_X_cZKOTQLsUkvKzCGJgS-T747vRB9Kh48Yl7MV8LAhNsea_r4oqugl8D4M5A/exec";
+    // Link Google Apps Script mới cho chiến dịch Baby là tình yêu
+    const API_URL = "https://script.google.com/macros/s/AKfycbzZypoWBD0uRBqPTTCIwpVm2Qjlti5FwjsYWUjpgGTEiRCVixiTM_10iqik6pqw2dtG/exec";
 
-    // Cài đặt thời gian mở: 21h30 ngày 15/10/2026 (Tháng 10 điền số 9)
-    const OPEN_TIME = new Date(2026, 9, 15, 21, 30, 0).getTime();
+    // Trạng thái mở phát mã: false = đang Updating (khóa), đổi thành true khi bắt đầu phát mã
+    const IS_SYSTEM_OPENED = false;
 
-    const codeModal = document.getElementById("codeModal");
+    const modalBblty = document.getElementById("modalBblty");
+    const modalDdcdcle = document.getElementById("modalDdcdcle");
     const confirmModal = document.getElementById("confirmModal");
+    
     const userNameInput = document.getElementById("userName");
     const codeDisplay = document.getElementById("codeDisplay");
+    const oldCodeDisplay = document.getElementById("oldCodeDisplay");
     const claimCountBadge = document.getElementById("claimCountBadge");
     const thankYouBox = document.getElementById("thankYouBox");
     const thankYouName = document.getElementById("thankYouName");
@@ -418,67 +489,20 @@
     const btnClaim = document.getElementById("btnClaim");
     const btnText = document.getElementById("btnText");
     const errorMsg = document.getElementById("errorMsg");
-    const copyText = document.getElementById("copyText");
-
-    const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
-    const timerBoxes = document.getElementById("timerBoxes");
-    const openedAlert = document.getElementById("openedAlert");
     const modalLockNotice = document.getElementById("modalLockNotice");
-    const songStatusBadge = document.getElementById("songStatusBadge");
-    const songBtnText = document.getElementById("songBtnText");
 
-    let isSystemOpened = false;
-
-    function kiemTraVaDemNguoc() {
-      const now = Date.now();
-      const diff = OPEN_TIME - now;
-
-      if (diff > 0) {
-        isSystemOpened = false;
-        btnClaim.disabled = true;
-        btnText.innerText = "Chưa đến giờ mở";
-        modalLockNotice.classList.remove("hidden");
-        timerBoxes.classList.remove("hidden");
-        openedAlert.classList.add("hidden");
-
-        songStatusBadge.innerText = "Mở lúc 21h30";
-        songStatusBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300";
-        songBtnText.innerText = "Chờ mở";
-
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((diff / (1000 * 60)) % 60);
-        const s = Math.floor((diff / 1000) % 60);
-
-        daysEl.innerText = String(d).padStart(2, '0');
-        hoursEl.innerText = String(h).padStart(2, '0');
-        minutesEl.innerText = String(m).padStart(2, '0');
-        secondsEl.innerText = String(s).padStart(2, '0');
-      } else {
-        isSystemOpened = true;
-        btnClaim.disabled = false;
-        if (btnText.innerText === "Chưa đến giờ mở") {
-          btnText.innerText = "Lấy mã iTunes";
-        }
-        modalLockNotice.classList.add("hidden");
-        timerBoxes.classList.add("hidden");
-        openedAlert.classList.remove("hidden");
-
-        songStatusBadge.innerText = "Đang phát mã";
-        songStatusBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
-        songBtnText.innerText = "Lấy Code";
-      }
+    // Kiểm tra trạng thái mở hệ thống
+    if (IS_SYSTEM_OPENED) {
+      btnClaim.disabled = false;
+      btnClaim.className = "w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl text-xs cursor-pointer transition shadow-md";
+      btnText.innerText = "Lấy mã iTunes";
+      modalLockNotice.classList.add("hidden");
     }
 
-    setInterval(kiemTraVaDemNguoc, 1000);
-    kiemTraVaDemNguoc();
-
-    let soLanDaLay = parseInt(localStorage.getItem("so_lan_lay_ddcdcle") || "0", 10);
-    const maGanNhat = localStorage.getItem("ma_ddcdcle_gan_nhat");
-    const tenGanNhat = localStorage.getItem("ten_nguoi_nhan_ddcdcle");
+    // Dữ liệu lưu trên máy cho chiến dịch Baby là tình yêu
+    let soLanDaLay = parseInt(localStorage.getItem("so_lan_lay_bblty") || "0", 10);
+    const maGanNhat = localStorage.getItem("ma_bblty_gan_nhat");
+    const tenGanNhat = localStorage.getItem("ten_nguoi_nhan_bblty") || localStorage.getItem("ten_nguoi_nhan_ddcdcle");
 
     if (tenGanNhat) {
       userNameInput.value = tenGanNhat;
@@ -490,20 +514,34 @@
       thankYouBox.classList.remove("hidden");
     }
 
-    taiDanhSachNguoiNhan();
-
-    function openModal() {
-      codeModal.classList.remove("hidden");
+    // Hiển thị lại mã DDCDCLE cũ nếu có
+    const maCuDdcdcle = localStorage.getItem("ma_ddcdcle_gan_nhat");
+    if (maCuDdcdcle) {
+      oldCodeDisplay.innerText = maCuDdcdcle;
     }
 
-    function closeModal() {
-      codeModal.classList.add("hidden");
-      errorMsg.classList.add("hidden");
+    taiDanhSachNguoiNhan();
+
+    function openModal(song) {
+      if (song === 'bblty') {
+        modalBblty.classList.remove("hidden");
+      } else if (song === 'ddcdcle') {
+        modalDdcdcle.classList.remove("hidden");
+      }
+    }
+
+    function closeModal(song) {
+      if (song === 'bblty') {
+        modalBblty.classList.add("hidden");
+        errorMsg.classList.add("hidden");
+      } else if (song === 'ddcdcle') {
+        modalDdcdcle.classList.add("hidden");
+      }
     }
 
     function xacNhanLayMa() {
-      if (!isSystemOpened) {
-        errorMsg.innerText = "Hệ thống sẽ chính thức mở phát Code vào 21h30 ngày 15/10!";
+      if (!IS_SYSTEM_OPENED) {
+        errorMsg.innerText = "Thời gian phát mã đang cập nhật (Updating), vui lòng quay lại sau!";
         errorMsg.classList.remove("hidden");
         return;
       }
@@ -545,9 +583,9 @@
 
         if (data.code) {
           soLanDaLay += 1;
-          localStorage.setItem("so_lan_lay_ddcdcle", soLanDaLay);
-          localStorage.setItem("ma_ddcdcle_gan_nhat", data.code);
-          localStorage.setItem("ten_nguoi_nhan_ddcdcle", name);
+          localStorage.setItem("so_lan_lay_bblty", soLanDaLay);
+          localStorage.setItem("ma_bblty_gan_nhat", data.code);
+          localStorage.setItem("ten_nguoi_nhan_bblty", name);
 
           codeDisplay.innerText = data.code;
           claimCountBadge.innerText = `Đã lấy ${soLanDaLay} mã`;
@@ -568,7 +606,7 @@
         errorMsg.classList.remove("hidden");
         btnText.innerText = "Thử lại";
       } finally {
-        if (isSystemOpened) {
+        if (IS_SYSTEM_OPENED) {
           btnClaim.disabled = false;
         }
       }
@@ -584,21 +622,21 @@
 
           data.receivers.slice().reverse().forEach((person) => {
             const item = document.createElement("div");
-            item.className = "flex items-center gap-2.5 p-2.5 rounded-xl bg-white/90 border border-gray-200 shadow-sm";
+            item.className = "flex items-center gap-2.5 p-2.5 rounded-xl bg-white/90 border border-sky-200/80 shadow-sm";
             item.innerHTML = `
               <img src="hatde.png" class="w-4 h-4 object-contain flex-shrink-0" onerror="this.onerror=null; this.src='hatde.png.PNG';" />
               <div class="leading-tight">
-                <span class="font-bold text-gray-900">Cảm ơn "${escapeHtml(person)}" đã lấy mã!</span>
-                <span class="text-gray-600 text-[11px] block mt-0.5">Hãy cùng tận hưởng DDCDCLE nhé!</span>
+                <span class="font-bold text-sky-950">Cảm ơn "${escapeHtml(person)}" đã lấy mã!</span>
+                <span class="text-sky-700 text-[11px] block mt-0.5">Hãy cùng tận hưởng Baby là tình yêu nhé!</span>
               </div>
             `;
             receiverList.appendChild(item);
           });
         } else {
-          receiverList.innerHTML = '<div class="text-center py-4 text-gray-500 italic text-[11px]">Chưa có ai nhận mã, hãy là người đầu tiên!</div>';
+          receiverList.innerHTML = '<div class="text-center py-4 text-sky-700/70 italic text-[11px]">Chưa có ai nhận mã, hãy là người đầu tiên!</div>';
         }
       } catch (e) {
-        receiverList.innerHTML = '<div class="text-center py-4 text-gray-500 italic text-[11px]">Chưa có ai nhận mã, hãy là người đầu tiên!</div>';
+        receiverList.innerHTML = '<div class="text-center py-4 text-sky-700/70 italic text-[11px]">Chưa có ai nhận mã, hãy là người đầu tiên!</div>';
       }
     }
 
@@ -607,16 +645,17 @@
       return text.replace(/[&<>"']/g, function(m) { return map[m]; });
     }
 
-    function copyCode() {
-      const code = codeDisplay.innerText.trim();
+    function copyCode(displayId, textId) {
+      const code = document.getElementById(displayId).innerText.trim();
+      const labelEl = document.getElementById(textId);
       if (!code || code === "------ ------ ------" || code === "HẾT MÃ!") {
         alert("Chưa có mã để sao chép!");
         return;
       }
 
       navigator.clipboard.writeText(code).then(() => {
-        copyText.innerText = "Đã Copy!";
-        setTimeout(() => { copyText.innerText = "Copy Code"; }, 2000);
+        labelEl.innerText = "Đã Copy!";
+        setTimeout(() => { labelEl.innerText = "Copy Code"; }, 2000);
       }).catch(() => {
         const temp = document.createElement("textarea");
         temp.value = code;
@@ -624,8 +663,8 @@
         temp.select();
         document.execCommand("copy");
         document.body.removeChild(temp);
-        copyText.innerText = "Đã Copy!";
-        setTimeout(() => { copyText.innerText = "Copy Code"; }, 2000);
+        labelEl.innerText = "Đã Copy!";
+        setTimeout(() => { labelEl.innerText = "Copy Code"; }, 2000);
       });
     }
   </script>
