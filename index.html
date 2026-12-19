@@ -76,9 +76,34 @@
         transform: translateY(-2px) scale(1.08);
       }
     }
+
+    /* Hiệu ứng xoay đĩa nhạc nền */
+    .spin-slow {
+      animation: spinSlow 4s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-3 sm:p-5">
+
+  <!-- TRÌNH PHÁT NHẠC YOUTUBE ẨN (Video ID: 0rir9IOSqyE, bắt đầu từ 1:03 = 63s) -->
+  <div id="ytPlayerWrapper" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none overflow-hidden">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- NÚT BẬT / TẮT NHẠC NỀN NỔI Ở GÓC DƯỚI PHẢI -->
+  <button 
+    id="musicToggleBtn" 
+    onclick="toggleMusic()" 
+    title="Bật/Tắt nhạc nền"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full sky-card flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-transform"
+  >
+    <span id="musicIcon" class="text-xl">🔇</span>
+  </button>
 
   <div class="max-w-md w-full space-y-4 my-4">
 
@@ -488,8 +513,83 @@
     </div>
   </div>
 
+  <!-- Thư viện YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <script>
-    // Link Google Apps Script mới cho chiến dịch Baby là tình yêu
+    // ====== ĐIỀU KHIỂN NHẠC NỀN YOUTUBE (Từ 1:03 = 63 giây) ======
+    const YT_VIDEO_ID = "0rir9IOSqyE";
+    const YT_START_SECONDS = 63;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+    let userManuallyMuted = false;
+    const musicIcon = document.getElementById("musicIcon");
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '1',
+        width: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+          start: YT_START_SECONDS
+        },
+        events: {
+          onReady: (event) => {
+            ytReady = true;
+            event.target.setVolume(45); // Âm lượng mặc định dịu nhẹ 45%
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicIcon.innerText = "🎵";
+              musicIcon.classList.add("spin-slow");
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              musicIcon.innerText = "🔇";
+              musicIcon.classList.remove("spin-slow");
+            } else if (event.data === YT.PlayerState.ENDED) {
+              // Hết bài tự động lặp lại từ 1:03
+              ytPlayer.seekTo(YT_START_SECONDS, true);
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!ytReady || !ytPlayer) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+        userManuallyMuted = true;
+      } else {
+        userManuallyMuted = false;
+        ytPlayer.playVideo();
+      }
+    }
+
+    // Tự động phát khi người dùng chạm/click bất kỳ đâu trên trang lần đầu
+    function autoStartMusicOnce() {
+      if (ytReady && ytPlayer && !isPlaying && !userManuallyMuted) {
+        ytPlayer.seekTo(YT_START_SECONDS, true);
+        ytPlayer.playVideo();
+        document.removeEventListener("click", autoStartMusicOnce);
+        document.removeEventListener("touchstart", autoStartMusicOnce);
+      }
+    }
+    document.addEventListener("click", autoStartMusicOnce);
+    document.addEventListener("touchstart", autoStartMusicOnce);
+
+    // ====== API & ĐẾM NGƯỢC ======
     const API_URL = "https://script.google.com/macros/s/AKfycbzZypoWBD0uRBqPTTCIwpVm2Qjlti5FwjsYWUjpgGTEiRCVixiTM_10iqik6pqw2dtG/exec";
 
     // Hẹn giờ tự động mở: 23h00 ngày 19/12/2026 (Tháng 12 trong JavaScript là số 11)
